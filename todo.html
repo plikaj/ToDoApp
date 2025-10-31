@@ -1,0 +1,104 @@
+<head>
+    <link rel = "stylesheet" type = "text/css" href="todo.css">
+</head>
+
+
+<div class = "root-container">
+    
+    <h1 style = "color: rgb(93, 196, 198);"> To Do App </h1>
+   
+    <form id="todoForm"> 
+        <input id="input" type="text" placeholder="Add a new task">
+        <button id="submit" type= "submit"> Save </button>
+    </form>
+    
+    <ul id="todoList"> </ul>
+    
+    <p id="taskNumber">Task: 0</p>
+
+    <button onclick="deleteAll()">Delete All</button>
+
+</div>
+
+<script>
+
+/* funksioni per butonin deleteAll */
+    function deleteAll(){
+        const listOfFOundElements = document.getElementsByTagName('li');
+        const elements = listOfFOundElements.length
+        for(index = 0; index < elements ; index++){
+            listOfFOundElements[0].remove()
+        }
+        updateTaskCount();
+
+    }
+
+    let todoForm = document.getElementById('todoForm');
+    let inputField = document.getElementById('input');
+    let todoList = document.getElementById('todoList');
+    let taskNumber = document.getElementById('taskNumber')
+
+    if(todoForm) {
+        todoForm.addEventListener('submit', processTheForm)
+    }
+
+/* Ndalon refreshin dhe paralajmeron perdoruesin kur nuk ka vendosur tasks.*/
+    function processTheForm(event){
+        event.preventDefault();
+
+        if(inputField.value === ' '){
+            alert('Please input your tasks!');
+            return;
+
+        }
+    
+
+/* deklarojme butonat krijojme hapesiren e elementeve qe te rrijne ne list te shfaqen ne ekran */
+    let li = document.createElement('li');
+    let togglebutton = document.createElement('button');
+    let todoTitle = document.createElement('span');
+    let deleteButton = document.createElement('button');
+
+    todoTitle.textContent = inputField.value 
+
+    togglebutton.textContent = '✓'
+    togglebutton.classList.add('tgl-btn');
+
+    deleteButton.textContent = 'x'
+    deleteButton.classList.add('dlt-btn');
+
+
+    deleteButton.addEventListener("click", () => ourDeleteFunction(li))
+    togglebutton.addEventListener("click", () => ourToggleFunction(li))
+
+    li.appendChild(togglebutton);
+    li.appendChild(todoTitle);
+    li.appendChild(deleteButton);
+
+    todoList.appendChild(li);
+
+ 
+
+    inputField.value = " ";
+
+    updateTaskCount();
+
+    }
+
+    let ourDeleteFunction = (inputLi) => {
+        todoList.removeChild(inputLi);
+        updateTaskCount();
+    }
+
+    let ourToggleFunction = (inputElement) => {
+        inputElement.classList.toggle('done');
+    }
+
+    function updateTaskCount(){
+        let totalTasks = todoList.getElementsByTagName('li').length;
+        taskNumber.textContent = 'Task: ' + totalTasks;
+        
+    }
+
+</script>
+
